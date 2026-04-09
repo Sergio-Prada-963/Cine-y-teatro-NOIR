@@ -1,0 +1,290 @@
+<!doctype html>
+<html lang="es">
+	<head>
+		<meta charset="UTF-8" />
+		<meta name="viewport" content="width=device-width, initial-scale=1.0" />
+		<title>NOIR CINEMA — Experiencia de Película</title>
+		<link rel="preconnect" href="https://fonts.googleapis.com" />
+		<link href="https://fonts.googleapis.com/css2?family=Bebas+Neue&family=DM+Sans:ital,wght@0,300;0,400;0,500;1,300&family=Playfair+Display:ital@1&display=swap" rel="stylesheet" />
+		<link rel="stylesheet" href="../static/css/main_styles.css">
+	</head>
+	<body>
+		<!-- NAV -->
+		<nav>
+			<div class="nav-logo">
+				NOIR
+				<span>Cinema Experience</span>
+			</div>
+			<ul class="nav-links">
+				<li><a href="#peliculas">Cartelera</a></li>
+				<li><a href="#asientos">Asientos</a></li>
+				<li><a href="#proximas">Próximamente</a></li>
+				<li><a href="#footer">Salas</a></li>
+			</ul>
+			<button class="nav-cta" onclick="showToast('Inicia sesión para ver tus boletas', '¡Bienvenido!')">Mi Cuenta</button>
+		</nav>
+
+		<!-- HERO -->
+		<section class="hero" id="inicio">
+			<div class="hero-bg"></div>
+			<div class="hero-film-strip">
+				<div class="film-hole"></div>
+				<div class="film-hole"></div>
+				<div class="film-hole"></div>
+				<div class="film-hole"></div>
+				<div class="film-hole"></div>
+				<div class="film-hole"></div>
+				<div class="film-hole"></div>
+				<div class="film-hole"></div>
+				<div class="film-hole"></div>
+				<div class="film-hole"></div>
+				<div class="film-hole"></div>
+				<div class="film-hole"></div>
+				<div class="film-hole"></div>
+				<div class="film-hole"></div>
+				<div class="film-hole"></div>
+				<div class="film-hole"></div>
+				<div class="film-hole"></div>
+				<div class="film-hole"></div>
+			</div>
+			<div class="hero-content">
+				<p class="hero-eyebrow">Temporada 2026 — Bogotá</p>
+				<h1 class="hero-title">La<br /><span class="accent">gran</span><br />pantalla</h1>
+				<p class="hero-subtitle">Vive el cine como nunca antes. Salas de última generación, sonido Dolby Atmos y una selección de películas que te dejará sin aliento.</p>
+				<div class="hero-actions">
+					<button class="btn-primary" onclick="document.getElementById('peliculas').scrollIntoView({ behavior: 'smooth' })">Ver Cartelera</button>
+					<button class="btn-ghost" onclick="document.getElementById('asientos').scrollIntoView({ behavior: 'smooth' })">Comprar Boletas</button>
+				</div>
+			</div>
+			<div class="hero-stats">
+				<div class="stat-item">
+					<span class="stat-num">8</span>
+					<div class="stat-label">Salas</div>
+				</div>
+				<div class="stat-item">
+					<span class="stat-num">24</span>
+					<div class="stat-label">Películas</div>
+				</div>
+				<div class="stat-item">
+					<span class="stat-num">4K</span>
+					<div class="stat-label">Proyección</div>
+				</div>
+			</div>
+		</section>
+
+		<!-- CATEGORÍAS -->
+		<div class="categories-bar">
+			<button class="cat-btn active" onclick="filterMovies('all', this)">Todas</button>
+			<button class="cat-btn" onclick="filterMovies('accion', this)">Acción</button>
+			<button class="cat-btn" onclick="filterMovies('drama', this)">Drama</button>
+			<button class="cat-btn" onclick="filterMovies('terror', this)">Terror</button>
+			<button class="cat-btn" onclick="filterMovies('comedia', this)">Comedia</button>
+			<button class="cat-btn" onclick="filterMovies('ciencia-ficcion', this)">Ciencia Ficción</button>
+			<button class="cat-btn" onclick="filterMovies('animacion', this)">Animación</button>
+			<button class="cat-btn" onclick="filterMovies('thriller', this)">Thriller</button>
+		</div>
+
+		<!-- CARTELERA -->
+		<section id="peliculas">
+			<div class="section-header">
+				<div>
+					<div class="section-tag">En cartelera</div>
+					<h2 class="section-title">Películas <em>disponibles</em></h2>
+				</div>
+				<p style="font-size: 0.75rem; color: var(--text-dim); max-width: 220px; text-align: right; line-height: 1.7">Haz clic en cualquier película para ver detalles y comprar tu boleta</p>
+			</div>
+
+			<div class="movies-grid" id="moviesGrid">
+				<!-- Cards generadas por JS -->
+			</div>
+		</section>
+
+		<!-- FEATURED -->
+		<div class="featured">
+			<div class="featured-poster">
+				<img src="https://images.unsplash.com/photo-1626814026160-2237a95fc5a0?w=600&q=80" alt="Película destacada" class="featured-img" />
+			</div>
+			<div class="featured-content">
+				<div class="featured-tag">Película de la semana</div>
+				<div class="featured-title">DUNE:<br />PARTE III</div>
+				<div class="featured-year">Denis Villeneuve — 2026</div>
+				<p class="featured-desc">El viaje épico de Paul Atreides llega a su conclusión más poderosa. Entre profecías, política galáctica y el destino de Arrakis, una historia que redefine la ciencia ficción.</p>
+				<div class="featured-details">
+					<div class="detail-item">
+						<span class="detail-label">Duración</span>
+						<span class="detail-value">2h 51min</span>
+					</div>
+					<div class="detail-item">
+						<span class="detail-label">Calificación</span>
+						<span class="detail-value">9.2 / 10</span>
+					</div>
+					<div class="detail-item">
+						<span class="detail-label">Sala</span>
+						<span class="detail-value">IMAX — 4K</span>
+					</div>
+				</div>
+				<button class="btn-primary" onclick="openSeatSelector('Dune: Parte III', '9.2', 'Ciencia Ficción', '2h 51min')">Comprar Boleta Premium</button>
+			</div>
+		</div>
+
+		<!-- SELECTOR DE ASIENTOS -->
+		<section id="asientos" class="seat-section">
+			<div class="section-header" style="max-width: 700px; margin: 0 auto 40px; text-align: center; flex-direction: column; align-items: center; gap: 8px">
+				<div class="section-tag">Selección interactiva</div>
+				<h2 class="section-title">Elige <em>tu asiento</em></h2>
+			</div>
+
+			<div style="text-align: center; margin-bottom: 20px">
+				<p style="font-size: 0.8rem; color: var(--text-mid)" id="currentMovieLabel">Seleccionando para: <strong style="color: var(--gold)">Dune: Parte III</strong></p>
+			</div>
+
+			<div class="showtime-selector">
+				<button class="showtime-btn active" onclick="setShowtime(this, '14:30')">14:30<span>Tarde</span></button>
+				<button class="showtime-btn" onclick="setShowtime(this, '17:00')">17:00<span>Tarde</span></button>
+				<button class="showtime-btn" onclick="setShowtime(this, '19:30')">19:30<span>Noche</span></button>
+				<button class="showtime-btn" onclick="setShowtime(this, '21:45')">21:45<span>Noche</span></button>
+				<button class="showtime-btn" onclick="setShowtime(this, '23:59')">23:59<span>Trasnoche</span></button>
+			</div>
+
+			<div class="seat-container">
+				<div class="screen-projection"></div>
+				<p class="screen-label">Pantalla</p>
+
+				<div class="seat-grid" id="seatGrid"></div>
+
+				<div class="seat-legend">
+					<div class="legend-item">
+						<div class="legend-dot free"></div>
+						Disponible
+					</div>
+					<div class="legend-item">
+						<div class="legend-dot sel"></div>
+						Seleccionado
+					</div>
+					<div class="legend-item">
+						<div class="legend-dot occ"></div>
+						Ocupado
+					</div>
+					<div class="legend-item">
+						<div class="legend-dot v"></div>
+						VIP
+					</div>
+				</div>
+
+				<div class="seat-summary">
+					<div class="summary-item">
+						<div class="summary-label">Asientos</div>
+						<div class="summary-value" id="seatCount">0</div>
+					</div>
+					<div class="summary-item">
+						<div class="summary-label">Tipo</div>
+						<div class="summary-value" id="seatType" style="font-size: 1.1rem; margin-top: 6px">—</div>
+					</div>
+					<div class="summary-item">
+						<div class="summary-label">Total</div>
+						<div class="summary-value" id="seatTotal">$0</div>
+					</div>
+				</div>
+
+				<button class="btn-primary" style="width: 100%; padding: 18px; font-size: 0.85rem" id="buyBtn" onclick="confirmPurchase()" disabled>Confirmar y Comprar</button>
+			</div>
+		</section>
+
+		<!-- PRÓXIMAMENTE (simple row) -->
+		<section id="proximas">
+			<div class="section-header">
+				<div>
+					<div class="section-tag">Próximamente</div>
+					<h2 class="section-title">Lo que <em>viene</em></h2>
+				</div>
+			</div>
+			<div style="display: grid; grid-template-columns: repeat(auto-fill, minmax(180px, 1fr)); gap: 16px" id="upcomingGrid"></div>
+		</section>
+
+		<!-- FOOTER -->
+		<footer id="footer">
+			<div class="footer-grid">
+				<div>
+					<div class="footer-brand-name">NOIR</div>
+					<p class="footer-tagline">La experiencia cinematográfica más refinada de Bogotá. Donde cada película se convierte en un evento.</p>
+				</div>
+				<div class="footer-col">
+					<h4>Cartelera</h4>
+					<ul>
+						<li><a href="#">Hoy</a></li>
+						<li><a href="#">Esta semana</a></li>
+						<li><a href="#">Próximamente</a></li>
+						<li><a href="#">Eventos especiales</a></li>
+					</ul>
+				</div>
+				<div class="footer-col">
+					<h4>Salas</h4>
+					<ul>
+						<li><a href="#">IMAX</a></li>
+						<li><a href="#">Sala VIP</a></li>
+						<li><a href="#">Dolby Atmos</a></li>
+						<li><a href="#">Sala 3D</a></li>
+					</ul>
+				</div>
+				<div class="footer-col">
+					<h4>Info</h4>
+					<ul>
+						<li><a href="#">Precios</a></li>
+						<li><a href="#">Membresías</a></li>
+						<li><a href="#">Grupo y empresas</a></li>
+						<li><a href="#">Contacto</a></li>
+					</ul>
+				</div>
+			</div>
+			<div class="footer-bottom">
+				<p class="footer-copy">© 2026 NOIR Cinema. Bogotá, Colombia.</p>
+				<p class="footer-copy">Cra. 7 #71-21 · Tel: (601) 310-0000</p>
+			</div>
+		</footer>
+
+		<!-- MODAL PELÍCULA -->
+		<div class="modal-overlay" id="movieModal">
+			<div class="modal">
+				<button class="modal-close" onclick="closeModal('movieModal')">×</button>
+				<div class="modal-poster-row">
+					<img id="modalPoster" src="" alt="" class="modal-poster" />
+					<div class="modal-movie-info">
+						<div class="movie-category" id="modalCategory"></div>
+						<div class="modal-title" id="modalTitle"></div>
+						<div class="modal-meta" id="modalMeta"></div>
+					</div>
+				</div>
+				<p class="modal-desc" id="modalDesc"></p>
+				<div class="modal-seats-info" id="modalSeatsInfo"></div>
+				<button class="modal-confirm" onclick="goToSeats()">Seleccionar Asientos →</button>
+			</div>
+		</div>
+
+		<!-- MODAL TICKET -->
+		<div class="modal-overlay" id="ticketModal">
+			<div class="ticket-modal">
+				<div class="ticket-top">
+					<div class="ticket-icon">🎬</div>
+					<div class="ticket-cinema">NOIR Cinema — Bogotá</div>
+					<div class="ticket-movie" id="ticketMovieName"></div>
+				</div>
+				<div class="ticket-details">
+					<div class="ticket-field"><span class="ticket-field-label">Fecha</span><span class="ticket-field-value">27 Mar 2026</span></div>
+					<div class="ticket-field"><span class="ticket-field-label">Función</span><span class="ticket-field-value" id="ticketShowtime">14:30</span></div>
+					<div class="ticket-field"><span class="ticket-field-label">Sala</span><span class="ticket-field-value">Sala 3 — IMAX</span></div>
+					<div class="ticket-field"><span class="ticket-field-label">Asientos</span><span class="ticket-field-value" id="ticketSeats"></span></div>
+				</div>
+				<div class="ticket-bottom">
+					<div class="ticket-total"><span>Total pagado</span><span id="ticketTotal"></span></div>
+					<div class="ticket-barcode" id="ticketBarcode"></div>
+				</div>
+				<button class="ticket-close-btn" onclick="closeModal('ticketModal')">Cerrar</button>
+			</div>
+		</div>
+
+		<!-- TOAST -->
+		<div class="toast" id="toast"><strong id="toastTitle"></strong><span id="toastMsg"></span></div>
+
+		<script src="../static/js/main_script.js"></script>
+	</body>
+</html>
